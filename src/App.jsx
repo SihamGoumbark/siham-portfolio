@@ -68,6 +68,24 @@ export default function App() {
       stack: ["Laravel 11", "Laravel Sanctum", "React 18 (Vite)", "Tailwind CSS", "MySQL", "Merise / UML", "Optimistic UI"],
       github: "https://github.com/SihamGoumbark/atomic-habits-tracker",
       badge: "Inspiré du livre Atomic Habits"
+    },
+    {
+      id: 3,
+      title: "Prism Drift",
+      subtitle: "Jeu d'Arcade Interactif 60 FPS & Audio Procédural",
+      category: "JAVASCRIPT / HTML5 CANVAS",
+      description:
+        "Jeu d'arcade rapide et réactif développé en JavaScript pur sans dépendances externes, mettant en avant la programmation orientée événements, le rendu graphique 2D et la synthèse audio en temps réel.",
+      highlights: [
+        "Moteur de rendu 60 FPS via requestAnimationFrame avec détection de collisions, physique de particules et tremblements d'écran.",
+        "Synthèse audio procédurale en temps réel via la Web Audio API (effets sonores générés par code sans fichiers audio externes).",
+        "Mécaniques de jeu dynamiques : Power-ups (Bouclier, Score 2X), bonus de frôlement (Near Miss) et difficulté progressive par niveaux.",
+        "Interface Glassmorphism responsive (clavier, souris, tactile), mode pause et sauvegarde automatique du meilleur score via localStorage."
+      ],
+      stack: ["JavaScript (ES6+)", "HTML5 Canvas", "Web Audio API", "Tailwind CSS", "localStorage", "GitHub Pages"],
+      github: "https://github.com/SihamGoumbark/Prism-Drift",
+      demo: "https://sihamgoumbark.github.io/Prism-Drift/",
+      badge: "Démo Live & 60 FPS"
     }
   ];
 
@@ -75,7 +93,7 @@ export default function App() {
     {
       title: "Frontend & UI",
       icon: <Code2 className="w-5 h-5 text-cyan-400" />,
-      skills: ["React.js 18", "JavaScript (ES6+)", "Tailwind CSS", "Bootstrap", "HTML5 / CSS3"]
+      skills: ["React.js 18", "JavaScript (ES6+)", "HTML5 Canvas", "Tailwind CSS", "Bootstrap", "HTML5 / CSS3"]
     },
     {
       title: "Backend & APIs",
@@ -113,13 +131,14 @@ export default function App() {
     }
   ];
 
-const languages = [
+  const languages = [
     { name: "Arabe", level: "Langue maternelle", percent: "w-full" },
     { name: "Amazighe", level: "Langue maternelle / Courant", percent: "w-full" },
     { name: "Français", level: "Intermédiaire (Communication & Technique)", percent: "w-[65%]" },
     { name: "Anglais", level: "Intermédiaire (Communication & Technique)", percent: "w-[65%]" },
     { name: "Espagnol", level: "Débutante (En cours d'apprentissage)", percent: "w-[30%]" }
   ];
+
   const education = [
     {
       period: "En cours (Cours du soir / Week-end)",
@@ -141,7 +160,7 @@ const languages = [
     },
     {
       period: "2023",
-      degree: "Baccalauréat Sciences Physiques — Option Français",
+      degree: "Baccalaurauréat Sciences Physiques — Option Français",
       school: "Mention Bien",
       details: "Solide base scientifique, logique et analytique."
     }
@@ -320,14 +339,26 @@ const languages = [
                   ))}
                 </div>
 
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center w-full gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition"
-                >
-                  <Github className="w-4 h-4" /> Voir le code source sur GitHub <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center flex-1 gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-lg shadow-indigo-600/20"
+                    >
+                      <ExternalLink className="w-4 h-4" /> Jouer en ligne
+                    </a>
+                  )}
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center flex-1 gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
+                  >
+                    <Github className="w-4 h-4" /> Code source <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </motion.div>
           ))}
