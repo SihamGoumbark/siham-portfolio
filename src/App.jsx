@@ -1,0 +1,529 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Mail, ExternalLink, Code2, Server, 
+  Database, Terminal, CheckCircle2, ArrowRight, Users, Globe
+} from 'lucide-react';
+
+const Github = ({ className = "w-5 h-5" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+  </svg>
+);
+
+const Linkedin = ({ className = "w-5 h-5" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+  </svg>
+);
+
+// Beddli hadi l-true ila 7ettiti tswirtek f public/profile.jpg
+const hasPhoto = false;
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15 }
+  }
+};
+
+export default function App() {
+  const projects = [
+    {
+      id: 1,
+      title: "Mini-Jira Pro",
+      subtitle: "Plateforme Collaborative de Gestion de Projets Agiles en Temps Réel",
+      category: "JAVA / SPRING BOOT",
+      description:
+        "Application web Full-Stack inspirée de Jira permettant aux équipes de planifier des itérations Scrum (Backlog & Sprints), suivre les tickets via un tableau Kanban interactif et collaborer instantanément grâce aux WebSockets.",
+      highlights: [
+        "Architecture temps réel avec WebSockets (STOMP / SockJS) pour les notifications et mises à jour Kanban sans rechargement.",
+        "Sécurisation des API REST via Spring Security & JWT (BCrypt) avec gestion fine des rôles (ADMIN / DEVELOPER).",
+        "Tableaux de bord analytiques automatisés (vélocité, Story Points, charge par développeur, taux de complétion).",
+        "Conteneurisation complète de l'écosystème (Frontend, Backend, PostgreSQL 17) avec Docker & Docker Compose."
+      ],
+      stack: ["Java 17", "Spring Boot 3", "Spring Security (JWT)", "WebSockets", "React 18", "Tailwind CSS", "PostgreSQL 17", "Docker"],
+      github: "https://github.com/SihamGoumbark/minijira-pro",
+      badge: "Temps Réel & Docker"
+    },
+    {
+      id: 2,
+      title: "Atomic Habits Tracker",
+      subtitle: "Application Web Full-Stack de Suivi d'Habitudes & Développement Personnel",
+      category: "PHP / LARAVEL",
+      description:
+        "Application web inspirée du livre best-seller « Atomic Habits » de James Clear, permettant la création d'identités cibles, le suivi quotidien des habitudes (Règle des 2 minutes, Streaks) et l'analyse de l'assiduité.",
+      highlights: [
+        "Architecture 3-Tiers découplée (Client-Serveur RESTful) modélisée avec Merise (MCD/MLD) et UML.",
+        "Performance optimisée : hydratage initial groupé (/api/bootstrap), cache sessionStorage et Optimistic UI.",
+        "Dashboard analytique avec Heatmap d'assiduité sur 30 jours, répartition par identité et journal quotidien.",
+        "Authentification et protection des endpoints sécurisées par Laravel Sanctum."
+      ],
+      stack: ["Laravel 11", "Laravel Sanctum", "React 18 (Vite)", "Tailwind CSS", "MySQL", "Merise / UML", "Optimistic UI"],
+      github: "https://github.com/SihamGoumbark/atomic-habits-tracker",
+      badge: "Inspiré du livre Atomic Habits"
+    }
+  ];
+
+  const skillCategories = [
+    {
+      title: "Frontend & UI",
+      icon: <Code2 className="w-5 h-5 text-cyan-400" />,
+      skills: ["React.js 18", "JavaScript (ES6+)", "Tailwind CSS", "Bootstrap", "HTML5 / CSS3"]
+    },
+    {
+      title: "Backend & APIs",
+      icon: <Server className="w-5 h-5 text-indigo-400" />,
+      skills: ["Java 17 / Spring Boot 3", "Hibernate / JPA", "PHP / Laravel 11", "Node.js (Express)", "Python", "REST APIs & JWT", "WebSockets"]
+    },
+    {
+      title: "Bases de Données & Conception",
+      icon: <Database className="w-5 h-5 text-emerald-400" />,
+      skills: ["PostgreSQL", "MySQL", "SQL Server", "Merise (MCD/MLD)", "UML (Classes, Séquence, Cas d'utilisation)"]
+    },
+    {
+      title: "DevOps, Tests & Méthodologies",
+      icon: <Terminal className="w-5 h-5 text-amber-400" />,
+      skills: ["Docker & Docker Compose", "Git / GitHub", "Tests Unitaires", "Agile / Scrum", "Jira"]
+    }
+  ];
+
+  const softSkills = [
+    {
+      title: "Coordination & Esprit d'Initiative",
+      desc: "Expérience en tant que déléguée de promotion : organisation, suivi de groupe et facilitation de la communication."
+    },
+    {
+      title: "Intelligence Émotionnelle & Écoute",
+      desc: "Intérêt pour la psychologie humaine favorisant l'empathie, la gestion sereine des échanges et la cohésion d'équipe."
+    },
+    {
+      title: "Travail d'Équipe & Méthode Agile",
+      desc: "Habituée au travail collaboratif sur des projets techniques avec entraide, partage et respect des délais."
+    },
+    {
+      title: "Curiosité & Apprentissage Continu",
+      desc: "Veille technologique régulière, lecture et capacité à monter rapidement en compétence sur de nouveaux outils."
+    }
+  ];
+
+const languages = [
+    { name: "Arabe", level: "Langue maternelle", percent: "w-full" },
+    { name: "Amazighe", level: "Langue maternelle / Courant", percent: "w-full" },
+    { name: "Français", level: "Intermédiaire (Communication & Technique)", percent: "w-[65%]" },
+    { name: "Anglais", level: "Intermédiaire (Communication & Technique)", percent: "w-[65%]" },
+    { name: "Espagnol", level: "Débutante (En cours d'apprentissage)", percent: "w-[30%]" }
+  ];
+  const education = [
+    {
+      period: "En cours (Cours du soir / Week-end)",
+      degree: "Master en Intelligence Artificielle et Technologies Numériques pour l'Industrie 4.0",
+      school: "Formation Continue — Disponibilité totale en journée pour Stage / Emploi",
+      details: "Spécialisation en IA, systèmes intelligents et transformation digitale (cours programmés à partir de 20h et les week-ends)."
+    },
+    {
+      period: "Bac +3",
+      degree: "Licence en Ingénierie Logicielle et Systèmes d'Information",
+      school: "ENSA (École Nationale des Sciences Appliquées)",
+      details: "Conception UML/Merise, génie logiciel, développement web avancé, bases de données relationnelles et gestion de projet Agile."
+    },
+    {
+      period: "Bac +2",
+      degree: "Technicien Spécialisé en Développement Informatique Full-Stack",
+      school: "ISTA (OFPPT)",
+      details: "Maîtrise des fondamentaux du développement web Front-End & Back-End, algorithmique et bases de données relationnelles."
+    },
+    {
+      period: "2023",
+      degree: "Baccalauréat Sciences Physiques — Option Français",
+      school: "Mention Bien",
+      details: "Solide base scientifique, logique et analytique."
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+      {/* Glow arrière-plan animé */}
+      <div className="fixed inset-0 -z-10 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-[10%] right-[-5%] w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+      </div>
+
+      {/* NAVBAR */}
+      <nav className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+          <a href="#" className="text-xl font-bold tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+            Siham<span className="text-slate-100">.dev</span>
+          </a>
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+            <a href="#projets" className="hover:text-indigo-400 transition">Projets</a>
+            <a href="#competences" className="hover:text-indigo-400 transition">Compétences</a>
+            <a href="#parcours" className="hover:text-indigo-400 transition">Parcours</a>
+            <a href="#contact" className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">
+              Me Contacter
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      {/* HERO SECTION */}
+      <header className="max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32">
+        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+          <motion.div 
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+            className="flex-1"
+          >
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Disponible pour Stage Pré-embauche (6 mois) / Premier Emploi — Temps plein
+            </motion.div>
+
+            <motion.h1 variants={fadeUp} className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+              Siham Goumbark <br />
+              <span className="bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                Développeuse Full-Stack Junior
+              </span>
+            </motion.h1>
+
+            <motion.p variants={fadeUp} className="text-lg text-slate-400 max-w-2xl leading-relaxed mb-8">
+              Titulaire d'une <strong className="text-slate-200">Licence en Ingénierie Logicielle et Systèmes d'Information (ENSA)</strong> après un cursus Full-Stack (ISTA), et actuellement en <strong className="text-slate-200">Master IA & Technologies Numériques pour l'Industrie 4.0</strong>. Je conçois des applications web robustes avec <strong className="text-slate-200">React, Spring Boot, Laravel et Docker</strong>.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4">
+              <a
+                href="#projets"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-lg shadow-indigo-600/25 hover:scale-105 active:scale-95"
+              >
+                Découvrir mes projets <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://github.com/SihamGoumbark"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition hover:scale-105"
+              >
+                <Github className="w-5 h-5" /> GitHub
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition hover:scale-105"
+              >
+                <Mail className="w-5 h-5" /> Contact
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* PHOTO / AVATAR CARD */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="relative shrink-0"
+          >
+            <div className="w-56 h-56 md:w-64 md:h-64 rounded-3xl bg-gradient-to-tr from-indigo-500 via-cyan-400 to-emerald-400 p-1 shadow-2xl shadow-indigo-500/20 rotate-2 hover:rotate-0 transition-transform duration-500">
+              <div className="w-full h-full rounded-[22px] bg-slate-900 flex items-center justify-center overflow-hidden">
+                {hasPhoto ? (
+                  <img
+                    src="/profile.jpg"
+                    alt="Siham Goumbark"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="text-center p-4">
+                    <span className="text-5xl font-extrabold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                      SG
+                    </span>
+                    <p className="text-xs text-slate-400 mt-2">Full-Stack & IA 4.0</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </header>
+
+      {/* PROJECTS SECTION */}
+      <section id="projets" className="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+          className="mb-12"
+        >
+          <h2 className="text-3xl font-bold text-white mb-2">Projets Réalisés</h2>
+          <p className="text-slate-400">Architectures Full-Stack conçues de la modélisation (UML/Merise) jusqu'au déploiement.</p>
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+        >
+          {projects.map((project) => (
+            <motion.div
+              key={project.id}
+              variants={fadeUp}
+              whileHover={{ y: -6 }}
+              className="group flex flex-col justify-between rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/50 p-7 transition-colors duration-300 shadow-lg"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-xs font-bold tracking-wider uppercase px-3 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    {project.category}
+                  </span>
+                  <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">
+                    {project.badge}
+                  </span>
+                </div>
+
+                <h3 className="text-2xl font-bold text-white mb-1 group-hover:text-indigo-400 transition">
+                  {project.title}
+                </h3>
+                <p className="text-sm font-medium text-cyan-400 mb-4">{project.subtitle}</p>
+                <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                  {project.description}
+                </p>
+
+                <div className="space-y-2.5 mb-6">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Points Techniques Clés :
+                  </p>
+                  {project.highlights.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-300">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-2 mb-6 pt-4 border-t border-slate-800/80">
+                  {project.stack.map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-950 text-slate-300 border border-slate-800"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center w-full gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition"
+                >
+                  <Github className="w-4 h-4" /> Voir le code source sur GitHub <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      {/* SKILLS, SOFT SKILLS & LANGUAGES SECTION */}
+      <section id="competences" className="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+        >
+          <h2 className="text-3xl font-bold text-white mb-2">Compétences Techniques, Soft Skills & Langues</h2>
+          <p className="text-slate-400 mb-12">Technologies, leadership et ouverture linguistique.</p>
+        </motion.div>
+
+        {/* HARD SKILLS */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10"
+        >
+          {skillCategories.map((cat, idx) => (
+            <motion.div
+              key={idx}
+              variants={fadeUp}
+              whileHover={{ scale: 1.02 }}
+              className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                  {cat.icon}
+                </div>
+                <h3 className="text-lg font-bold text-white">{cat.title}</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill, sIdx) => (
+                  <span
+                    key={sIdx}
+                    className="px-3 py-1.5 rounded-lg text-sm bg-slate-950 text-slate-300 border border-slate-800/90"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* SOFT SKILLS & LANGUAGES GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* SOFT SKILLS (2 colonnes) */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={fadeUp}
+            className="lg:col-span-2 p-6 md:p-8 rounded-2xl bg-slate-900/40 border border-slate-800"
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20">
+                <Users className="w-5 h-5 text-indigo-400" />
+              </div>
+              <h3 className="text-xl font-bold text-white">Soft Skills & Leadership</h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {softSkills.map((item, idx) => (
+                <div key={idx} className="p-4 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                  <h4 className="font-semibold text-cyan-400 text-sm mb-1.5">{item.title}</h4>
+                  <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* LANGUES (1 colonne) */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={fadeUp}
+            className="p-6 md:p-8 rounded-2xl bg-slate-900/40 border border-slate-800 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                  <Globe className="w-5 h-5 text-emerald-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Langues</h3>
+              </div>
+              <div className="space-y-4">
+                {languages.map((lang, idx) => (
+                  <div key={idx}>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="font-semibold text-slate-200">{lang.name}</span>
+                      <span className="text-xs text-slate-400">{lang.level}</span>
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800/80">
+                      <div className={`h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full ${lang.percent}`} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* EDUCATION & AVAILABILITY SECTION */}
+      <section id="parcours" className="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+        >
+          <h2 className="text-3xl font-bold text-white mb-2">Parcours Académique</h2>
+          <p className="text-slate-400 mb-12">Un parcours alliant pratique Full-Stack (ISTA), ingénierie logicielle (ENSA) et Intelligence Artificielle (Master).</p>
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer}
+          className="space-y-6"
+        >
+          {education.map((edu, idx) => (
+            <motion.div
+              key={idx}
+              variants={fadeUp}
+              whileHover={{ x: 6 }}
+              className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-indigo-500/40 transition"
+            >
+              <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
+                {edu.period}
+              </span>
+              <h3 className="text-xl font-bold text-white mt-1">{edu.degree}</h3>
+              <p className="text-sm font-medium text-slate-300 mt-0.5">{edu.school}</p>
+              <p className="text-sm text-slate-400 mt-2">{edu.details}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      {/* CONTACT SECTION */}
+      <section id="contact" className="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+          className="rounded-3xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-indigo-500/30 p-8 md:p-12 text-center"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            Prête à rejoindre votre équipe
+          </h2>
+          <p className="text-slate-300 max-w-xl mx-auto mb-8">
+            Je recherche actuellement un <strong className="text-white">Stage Pré-embauche de 6 mois ou un premier emploi</strong> en développement Full-Stack (Java/Spring Boot, Laravel, React). Disponible immédiatement à temps plein en journée.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            <a
+              href="mailto:siham.goumbark@email.com"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition hover:scale-105"
+            >
+              <Mail className="w-5 h-5" /> Envoyer un Email
+            </a>
+            <a
+              href="https://github.com/SihamGoumbark"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition hover:scale-105"
+            >
+              <Github className="w-5 h-5" /> GitHub
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition hover:scale-105"
+            >
+              <Linkedin className="w-5 h-5" /> LinkedIn
+            </a>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-slate-800/80 py-8 text-center text-sm text-slate-500">
+        © {new Date().getFullYear()} Siham Goumbark — Développeuse Full-Stack Junior.
+      </footer>
+    </div>
+  );
+}
