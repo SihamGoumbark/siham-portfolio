@@ -1,9 +1,22 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import { 
   Mail, ExternalLink, Code2, Server, 
-  Database, Terminal, CheckCircle2, ArrowRight, Users, Globe
+  Database, Terminal, CheckCircle2, ArrowRight, Users, Globe, 
+  Play, ChevronLeft, ChevronRight, Maximize2, X, Download, Send, FileText
 } from 'lucide-react';
+
+// ==========================================
+// INFOS PERSONNELLES & EMAILJS :
+// ==========================================
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";     // Ex: "service_abc123"
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";   // Ex: "template_xyz789"
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";     // Ex: "user_123456789"
+const MY_EMAIL = "siham.goumbark@gmail.com";
+const MY_LINKEDIN = "https://www.linkedin.com/in/siham-goumbark";
+const hasPhoto = false; // Passez à true après avoir ajouté public/profile.jpg
+// ==========================================
 
 const Github = ({ className = "w-5 h-5" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -17,8 +30,89 @@ const Linkedin = ({ className = "w-5 h-5" }) => (
   </svg>
 );
 
-// Beddli hadi l-true ila 7ettiti tswirtek f public/profile.jpg
-const hasPhoto = false;
+// Composant Carrousel d'images par projet
+const ProjectCarousel = ({ images, title, onOpenLightbox }) => {
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [brokenImages, setBrokenImages] = useState({});
+
+  const validImages = (images || []).filter((src) => !brokenImages[src]);
+
+  if (validImages.length === 0) return null;
+
+  const safeIdx = currentIdx >= validImages.length ? 0 : currentIdx;
+
+  const prevSlide = (e) => {
+    e.stopPropagation();
+    setCurrentIdx((prev) => (prev === 0 ? validImages.length - 1 : prev - 1));
+  };
+
+  const nextSlide = (e) => {
+    e.stopPropagation();
+    setCurrentIdx((prev) => (prev === validImages.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <div
+      onClick={() => onOpenLightbox(validImages, safeIdx, title)}
+      className="relative mb-5 overflow-hidden rounded-xl border border-slate-800 bg-slate-950 aspect-video cursor-zoom-in group/img"
+    >
+      <img
+        src={validImages[safeIdx]}
+        alt={`${title} - Capture ${safeIdx + 1}`}
+        onError={() =>
+          setBrokenImages((prev) => ({ ...prev, [validImages[safeIdx]]: true }))
+        }
+        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
+      />
+
+      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm border border-slate-700/80 text-slate-300 text-xs font-medium">
+        {safeIdx + 1} / {validImages.length}
+      </div>
+
+      <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm border border-slate-700/80 text-slate-200 text-xs flex items-center gap-1.5 opacity-0 group-hover/img:opacity-100 transition">
+        <Maximize2 className="w-3.5 h-3.5 text-indigo-400" /> Agrandir
+      </div>
+
+      {validImages.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Capture précédente"
+            className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-slate-950/80 hover:bg-indigo-600 text-white border border-slate-700/80 opacity-0 group-hover/img:opacity-100 transition cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Capture suivante"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-slate-950/80 hover:bg-indigo-600 text-white border border-slate-700/80 opacity-0 group-hover/img:opacity-100 transition cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-sm">
+            {validImages.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCurrentIdx(idx);
+                }}
+                aria-label={`Aller à la capture ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  idx === safeIdx ? "w-5 bg-indigo-400" : "w-1.5 bg-slate-500 hover:bg-slate-300"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -34,22 +128,81 @@ const staggerContainer = {
 };
 
 export default function App() {
+  const [lightbox, setLightbox] = useState(null);
+  const formRef = useRef();
+  const [status, setStatus] = useState("idle");
+
+  const openLightbox = (images, index, title) => {
+    setLightbox({ images, index, title });
+  };
+
+  const closeLightbox = () => setLightbox(null);
+
+  const prevLightbox = (e) => {
+    e.stopPropagation();
+    setLightbox((prev) => ({
+      ...prev,
+      index: prev.index === 0 ? prev.images.length - 1 : prev.index - 1,
+    }));
+  };
+
+  const nextLightbox = (e) => {
+    e.stopPropagation();
+    setLightbox((prev) => ({
+      ...prev,
+      index: prev.index === prev.images.length - 1 ? 0 : prev.index + 1,
+    }));
+  };
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+    setStatus("sending");
+
+    emailjs
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      })
+      .then(
+        () => {
+          setStatus("success");
+          formRef.current.reset();
+        },
+        (error) => {
+          console.error("EmailJS Error:", error);
+          setStatus("error");
+        }
+      );
+  };
+
   const projects = [
     {
       id: 1,
       title: "Mini-Jira Pro",
       subtitle: "Plateforme Collaborative de Gestion de Projets Agiles en Temps Réel",
       category: "JAVA / SPRING BOOT",
-      description:
-        "Application web Full-Stack inspirée de Jira permettant aux équipes de planifier des itérations Scrum (Backlog & Sprints), suivre les tickets via un tableau Kanban interactif et collaborer instantanément grâce aux WebSockets.",
-      highlights: [
-        "Architecture temps réel avec WebSockets (STOMP / SockJS) pour les notifications et mises à jour Kanban sans rechargement.",
-        "Sécurisation des API REST via Spring Security & JWT (BCrypt) avec gestion fine des rôles (ADMIN / DEVELOPER).",
-        "Tableaux de bord analytiques automatisés (vélocité, Story Points, charge par développeur, taux de complétion).",
-        "Conteneurisation complète de l'écosystème (Frontend, Backend, PostgreSQL 17) avec Docker & Docker Compose."
+      images: [
+        "/projects/MiniJiraPro/minijira1.png",
+        "/projects/MiniJiraPro/minijira2.png",
+        "/projects/MiniJiraPro/minijira3.png",
+        "/projects/MiniJiraPro/minijira4.png",
+        "/projects/MiniJiraPro/minijira5.png",
+        "/projects/MiniJiraPro/minijira6.png",
+        "/projects/MiniJiraPro/minijira7.png",
+        "/projects/MiniJiraPro/minijira8.png"
       ],
-      stack: ["Java 17", "Spring Boot 3", "Spring Security (JWT)", "WebSockets", "React 18", "Tailwind CSS", "PostgreSQL 17", "Docker"],
+      description:
+        "Application web Full-Stack inspirée de Jira permettant de structurer des espaces projets multi-utilisateurs, planifier des itérations Scrum (Backlog & Sprints), piloter un tableau Kanban interactif et collaborer en direct via WebSockets.",
+      highlights: [
+        "Synchronisation temps réel avec WebSockets (STOMP / SockJS) : fil d'activité en direct, notifications et mises à jour Kanban instantanées.",
+        "Sécurité Stateless via Spring Security 6 & JWT (HS256 / BCrypt) avec contrôle d'accès basé sur les rôles (RBAC : ADMIN / DEVELOPER).",
+        "Tableaux de bord analytiques (Recharts) : vélocité par sprint, Story Points, taux de complétion et charge par développeur.",
+        "Architecture multi-conteneurs Docker Compose (Backend Spring Boot, Frontend React/Nginx, PostgreSQL 17 avec volume persistant)."
+      ],
+      stack: ["Java 17", "Spring Boot 3", "Spring Security (JWT)", "WebSockets (STOMP)", "React 18", "Recharts", "PostgreSQL 17", "Docker & Nginx"],
       github: "https://github.com/SihamGoumbark/minijira-pro",
+      reportUrl: "/rapports/Rapport_MiniJiraPro.pdf",
+      reportLabel: "Dossier UML / Merise",
+      reportPitch: "Dossier d'ingénierie (40 p.) : Diagrammes UML (Cas d'utilisation, Classes, Séquence WebSocket/JWT), Merise (MCD/MLD/MPD) & sécurité RBAC.",
       badge: "Temps Réel & Docker"
     },
     {
@@ -57,23 +210,71 @@ export default function App() {
       title: "Atomic Habits Tracker",
       subtitle: "Application Web Full-Stack de Suivi d'Habitudes & Développement Personnel",
       category: "PHP / LARAVEL",
-      description:
-        "Application web inspirée du livre best-seller « Atomic Habits » de James Clear, permettant la création d'identités cibles, le suivi quotidien des habitudes (Règle des 2 minutes, Streaks) et l'analyse de l'assiduité.",
-      highlights: [
-        "Architecture 3-Tiers découplée (Client-Serveur RESTful) modélisée avec Merise (MCD/MLD) et UML.",
-        "Performance optimisée : hydratage initial groupé (/api/bootstrap), cache sessionStorage et Optimistic UI.",
-        "Dashboard analytique avec Heatmap d'assiduité sur 30 jours, répartition par identité et journal quotidien.",
-        "Authentification et protection des endpoints sécurisées par Laravel Sanctum."
+      images: [
+        "/projects/AtomicHabitTracker/atomichabits-0.png",
+        "/projects/AtomicHabitTracker/atomichabits-00.png",
+        "/projects/AtomicHabitTracker/atomichabits-1.png",
+        "/projects/AtomicHabitTracker/atomichabits-2.png",
+        "/projects/AtomicHabitTracker/atomichabits-3.png",
+        "/projects/AtomicHabitTracker/atomichabits-4.png",
+        "/projects/AtomicHabitTracker/atomichabits-5.png"
       ],
-      stack: ["Laravel 11", "Laravel Sanctum", "React 18 (Vite)", "Tailwind CSS", "MySQL", "Merise / UML", "Optimistic UI"],
+      description:
+        "Application web SPA inspirée des 4 Lois de James Clear (« Atomic Habits »), permettant de rattacher ses routines à des identités cibles, d'appliquer la règle des 2 minutes et de neutraliser ses mauvaises habitudes.",
+      highlights: [
+        "Architecture 3-Tiers découplée (API RESTful) modélisée avec UML et Merise (MCD/MLD/MPD) et conteneurisée sous Docker Compose (3 conteneurs).",
+        "Optimisation des performances : hydratage initial groupé (/api/bootstrap), cache sessionStorage et mise à jour optimiste (Optimistic UI).",
+        "Dashboard analytique : calcul automatique des Streaks, alertes « Never Miss Twice », Heatmap d'assiduité sur 30 jours et journal quotidien.",
+        "Sécurisation des endpoints par jetons Laravel Sanctum, hachage Bcrypt et protection anti-IDOR par isolation stricte des données."
+      ],
+      stack: ["Laravel 13", "Laravel Sanctum", "React 18 (Vite)", "Tailwind CSS", "MySQL / MariaDB", "Merise / UML", "Optimistic UI", "Docker"],
       github: "https://github.com/SihamGoumbark/atomic-habits-tracker",
+      reportUrl: "/rapports/Rapport_AtomicHabits.pdf",
+      reportLabel: "Dossier UML / Merise",
+      reportPitch: "Dossier d'ingénierie (38 p.) : Modélisation Merise (6 tables) & UML, optimisation API (/api/bootstrap, Optimistic UI) & sécurité Sanctum.",
       badge: "Inspiré du livre Atomic Habits"
     },
     {
       id: 3,
+      title: "E-Shop — Plateforme E-Commerce",
+      subtitle: "Application Web E-Commerce Complète avec Espace Client & Administration",
+      category: "PYTHON / DJANGO",
+      images: [
+        "/projects/EShop/EShop11.png",
+        "/projects/EShop/EShop12.png",
+        "/projects/EShop/EShop13.png",
+        "/projects/EShop/EShop14.png",
+        "/projects/EShop/EShop15.png",
+        "/projects/EShop/EShop16.png",
+        "/projects/EShop/EShop17.png",
+        "/projects/EShop/EShop18.png"
+      ],
+      description:
+        "Plateforme de vente en ligne développée selon l'architecture MVT de Django, offrant un parcours d'achat complet : catalogue par catégories (Femmes, Hommes, Enfants), recherche dynamique, panier par sessions et paiement à la livraison.",
+      highlights: [
+        "Architecture MVT (Model-View-Template) séparant les modèles relationnels (Produits, Catégories, Commandes), la logique métier et les vues.",
+        "Panier persistant géré via les sessions Django avec calcul automatique des sous-totaux, quantités et validation de facturation.",
+        "Espace client sécurisé (@login_required) : inscription, gestion de profil, liste de souhaits (Wishlist) et historique personnel des commandes.",
+        "Back-office complet sous Django Admin pour le pilotage du catalogue, des stocks, des utilisateurs et du suivi des commandes."
+      ],
+      stack: ["Python", "Django", "Bootstrap 5", "HTML5 / CSS3", "SQLite", "Font Awesome", "GSAP"],
+      github: "https://github.com/SihamGoumbark/ecommerce-python",
+      reportUrl: "/rapports/Rapport_EShop.pdf",
+      reportLabel: "Rapport Technique",
+      reportPitch: "Rapport fonctionnel et technique (25 p.) : Architecture MVT Django, gestion des sessions panier, espace client & back-office Admin.",
+      badge: "E-Commerce Full-Stack"
+    },
+    {
+      id: 4,
       title: "Prism Drift",
       subtitle: "Jeu d'Arcade Interactif 60 FPS & Audio Procédural",
       category: "JAVASCRIPT / HTML5 CANVAS",
+      images: [
+        "/projects/PrismDrift/Prism.png",
+        "/projects/PrismDrift/Prism2.png",
+        "/projects/PrismDrift/Prism3.png",
+        "/projects/PrismDrift/Pris4.png"
+      ],
       description:
         "Jeu d'arcade rapide et réactif développé en JavaScript pur sans dépendances externes, mettant en avant la programmation orientée événements, le rendu graphique 2D et la synthèse audio en temps réel.",
       highlights: [
@@ -85,6 +286,7 @@ export default function App() {
       stack: ["JavaScript (ES6+)", "HTML5 Canvas", "Web Audio API", "Tailwind CSS", "localStorage", "GitHub Pages"],
       github: "https://github.com/SihamGoumbark/Prism-Drift",
       demo: "https://sihamgoumbark.github.io/Prism-Drift/",
+      demoLabel: "Jouer en ligne",
       badge: "Démo Live & 60 FPS"
     }
   ];
@@ -93,22 +295,22 @@ export default function App() {
     {
       title: "Frontend & UI",
       icon: <Code2 className="w-5 h-5 text-cyan-400" />,
-      skills: ["React.js 18", "JavaScript (ES6+)", "HTML5 Canvas", "Tailwind CSS", "Bootstrap", "HTML5 / CSS3"]
+      skills: ["React.js 18", "JavaScript (ES6+)", "HTML5 Canvas", "Tailwind CSS", "Bootstrap 5", "Recharts", "HTML5 / CSS3"]
     },
     {
       title: "Backend & APIs",
       icon: <Server className="w-5 h-5 text-indigo-400" />,
-      skills: ["Java 17 / Spring Boot 3", "Hibernate / JPA", "PHP / Laravel 11", "Node.js (Express)", "Python", "REST APIs & JWT", "WebSockets"]
+      skills: ["Java 17 / Spring Boot 3", "Hibernate / JPA", "PHP / Laravel 13", "Python / Django", "REST APIs & JWT", "WebSockets (STOMP)"]
     },
     {
       title: "Bases de Données & Conception",
       icon: <Database className="w-5 h-5 text-emerald-400" />,
-      skills: ["PostgreSQL", "MySQL", "SQL Server", "Merise (MCD/MLD)", "UML (Classes, Séquence, Cas d'utilisation)"]
+      skills: ["PostgreSQL 17", "MySQL / MariaDB", "SQL Server", "SQLite", "Merise (MCD/MLD/MPD)", "UML (Classes, Séquence, Cas d'utilisation)"]
     },
     {
       title: "DevOps, Tests & Méthodologies",
       icon: <Terminal className="w-5 h-5 text-amber-400" />,
-      skills: ["Docker & Docker Compose", "Git / GitHub", "Tests Unitaires", "Agile / Scrum", "Jira"]
+      skills: ["Docker & Docker Compose", "Nginx", "Git / GitHub", "Tests Unitaires", "Agile / Scrum", "Documentation Technique"]
     }
   ];
 
@@ -155,12 +357,12 @@ export default function App() {
     {
       period: "Bac +2",
       degree: "Technicien Spécialisé en Développement Informatique Full-Stack",
-      school: "ISTA (OFPPT)",
+      school: "ISTA",
       details: "Maîtrise des fondamentaux du développement web Front-End & Back-End, algorithmique et bases de données relationnelles."
     },
     {
       period: "2023",
-      degree: "Baccalaurauréat Sciences Physiques — Option Français",
+      degree: "Baccalauréat Sciences Physiques — Option Français",
       school: "Mention Bien",
       details: "Solide base scientifique, logique et analytique."
     }
@@ -213,7 +415,7 @@ export default function App() {
             </motion.h1>
 
             <motion.p variants={fadeUp} className="text-lg text-slate-400 max-w-2xl leading-relaxed mb-8">
-              Titulaire d'une <strong className="text-slate-200">Licence en Ingénierie Logicielle et Systèmes d'Information (ENSA)</strong> après un cursus Full-Stack (ISTA), et actuellement en <strong className="text-slate-200">Master IA & Technologies Numériques pour l'Industrie 4.0</strong>. Je conçois des applications web robustes avec <strong className="text-slate-200">React, Spring Boot, Laravel et Docker</strong>.
+              Titulaire d'une <strong className="text-slate-200">Licence en Ingénierie Logicielle et Systèmes d'Information (ENSA)</strong> après un cursus Full-Stack (ISTA), et actuellement en <strong className="text-slate-200">Master IA & Technologies Numériques pour l'Industrie 4.0</strong>. Je conçois des applications web robustes avec <strong className="text-slate-200">React, Spring Boot, Laravel, Django et Docker</strong>.
             </motion.p>
 
             <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4">
@@ -224,23 +426,24 @@ export default function App() {
                 Découvrir mes projets <ArrowRight className="w-4 h-4" />
               </a>
               <a
+                href="/CV_Siham_Goumbark.pdf"
+                download="CV_Siham_Goumbark.pdf"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold transition shadow-lg shadow-emerald-600/20 hover:scale-105"
+              >
+                <Download className="w-5 h-5" /> Télécharger CV
+              </a>
+              <a
                 href="https://github.com/SihamGoumbark"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition hover:scale-105"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition hover:scale-105"
               >
                 <Github className="w-5 h-5" /> GitHub
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition hover:scale-105"
-              >
-                <Mail className="w-5 h-5" /> Contact
               </a>
             </motion.div>
           </motion.div>
 
-          {/* PHOTO / AVATAR CARD */}
+          {/* AVATAR CARD */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -279,7 +482,7 @@ export default function App() {
           className="mb-12"
         >
           <h2 className="text-3xl font-bold text-white mb-2">Projets Réalisés</h2>
-          <p className="text-slate-400">Architectures Full-Stack conçues de la modélisation (UML/Merise) jusqu'au déploiement.</p>
+          <p className="text-slate-400">Architectures Full-Stack conçues de l'analyse et la modélisation (UML / Merise) jusqu'à la sécurisation et au déploiement.</p>
         </motion.div>
 
         <motion.div
@@ -293,10 +496,15 @@ export default function App() {
             <motion.div
               key={project.id}
               variants={fadeUp}
-              whileHover={{ y: -6 }}
-              className="group flex flex-col justify-between rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/50 p-7 transition-colors duration-300 shadow-lg"
+              className="group flex flex-col justify-between rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/50 p-7 transition-all duration-300 hover:-translate-y-1.5 shadow-lg"
             >
               <div>
+                <ProjectCarousel
+                  images={project.images}
+                  title={project.title}
+                  onOpenLightbox={openLightbox}
+                />
+
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="text-xs font-bold tracking-wider uppercase px-3 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                     {project.category}
@@ -328,6 +536,16 @@ export default function App() {
               </div>
 
               <div>
+                {/* Encart Dossier Technique / Conception pour les projets Full-Stack */}
+                {project.reportUrl && (
+                  <div className="mb-5 p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/25 flex items-start gap-3">
+                    <FileText className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      <strong className="text-emerald-400">Conception & Documentation :</strong> {project.reportPitch}
+                    </p>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap gap-2 mb-6 pt-4 border-t border-slate-800/80">
                   {project.stack.map((tech, idx) => (
                     <span
@@ -339,22 +557,32 @@ export default function App() {
                   ))}
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="relative z-10 flex flex-col sm:flex-row gap-3">
+                  {project.reportUrl && (
+                    <a
+                      href={project.reportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center flex-1 gap-2 px-4 py-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-sm font-semibold transition shadow-lg shadow-emerald-600/15 cursor-pointer"
+                    >
+                      <FileText className="w-4 h-4" /> {project.reportLabel}
+                    </a>
+                  )}
                   {project.demo && (
                     <a
                       href={project.demo}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center justify-center flex-1 gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-lg shadow-indigo-600/20"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center flex-1 gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-lg shadow-indigo-600/20 cursor-pointer"
                     >
-                      <ExternalLink className="w-4 h-4" /> Jouer en ligne
+                      <Play className="w-4 h-4" /> {project.demoLabel || "Démo Live"}
                     </a>
                   )}
                   <a
                     href={project.github}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center flex-1 gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center flex-1 gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition cursor-pointer"
                   >
                     <Github className="w-4 h-4" /> Code source <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -374,10 +602,9 @@ export default function App() {
           variants={fadeUp}
         >
           <h2 className="text-3xl font-bold text-white mb-2">Compétences Techniques, Soft Skills & Langues</h2>
-          <p className="text-slate-400 mb-12">Technologies, leadership et ouverture linguistique.</p>
+          <p className="text-slate-400 mb-12">Technologies, coordination et ouverture linguistique.</p>
         </motion.div>
 
-        {/* HARD SKILLS */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -412,9 +639,7 @@ export default function App() {
           ))}
         </motion.div>
 
-        {/* SOFT SKILLS & LANGUAGES GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* SOFT SKILLS (2 colonnes) */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -426,7 +651,7 @@ export default function App() {
               <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20">
                 <Users className="w-5 h-5 text-indigo-400" />
               </div>
-              <h3 className="text-xl font-bold text-white">Soft Skills & Leadership</h3>
+              <h3 className="text-xl font-bold text-white">Soft Skills & Qualités Humaines</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {softSkills.map((item, idx) => (
@@ -438,7 +663,6 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* LANGUES (1 colonne) */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -508,45 +732,108 @@ export default function App() {
         </motion.div>
       </section>
 
-      {/* CONTACT SECTION */}
+      {/* CONTACT SECTION AVEC FORMULAIRE EMAILJS */}
       <section id="contact" className="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="rounded-3xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-indigo-500/30 p-8 md:p-12 text-center"
+          className="rounded-3xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-indigo-500/30 p-8 md:p-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Prête à rejoindre votre équipe
-          </h2>
-          <p className="text-slate-300 max-w-xl mx-auto mb-8">
-            Je recherche actuellement un <strong className="text-white">Stage Pré-embauche de 6 mois ou un premier emploi</strong> en développement Full-Stack (Java/Spring Boot, Laravel, React). Disponible immédiatement à temps plein en journée.
-          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                Prête à rejoindre votre équipe
+              </h2>
+              <p className="text-slate-300 leading-relaxed mb-6">
+                Je recherche actuellement un <strong className="text-white">Stage Pré-embauche de 6 mois ou un premier emploi</strong> en développement Full-Stack (Java/Spring Boot, Laravel, Django, React). Disponible immédiatement à temps plein en journée.
+              </p>
 
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="mailto:siham.goumbark@email.com"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition hover:scale-105"
-            >
-              <Mail className="w-5 h-5" /> Envoyer un Email
-            </a>
-            <a
-              href="https://github.com/SihamGoumbark"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition hover:scale-105"
-            >
-              <Github className="w-5 h-5" /> GitHub
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition hover:scale-105"
-            >
-              <Linkedin className="w-5 h-5" /> LinkedIn
-            </a>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={`mailto:${MY_EMAIL}`}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
+                >
+                  <Mail className="w-4 h-4 text-indigo-400" /> {MY_EMAIL}
+                </a>
+                <a
+                  href={MY_LINKEDIN}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
+                >
+                  <Linkedin className="w-4 h-4 text-cyan-400" /> LinkedIn
+                </a>
+                <a
+                  href="https://github.com/SihamGoumbark"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
+                >
+                  <Github className="w-4 h-4" /> GitHub
+                </a>
+              </div>
+            </div>
+
+            <form ref={formRef} onSubmit={sendEmail} className="space-y-4 bg-slate-950/70 p-6 rounded-2xl border border-slate-800">
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                  Votre Nom / Entreprise
+                </label>
+                <input
+                  type="text"
+                  name="from_name"
+                  required
+                  placeholder="Ex: Ahmed Benali - TechCorp"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                  Votre Email
+                </label>
+                <input
+                  type="email"
+                  name="from_email"
+                  required
+                  placeholder="recruteur@entreprise.com"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Bonjour Siham, votre profil nous intéresse pour un stage pré-embauche..."
+                  className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold transition cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+                {status === "sending" ? "Envoi en cours..." : "Envoyer le message"}
+              </button>
+
+              {status === "success" && (
+                <p className="text-xs text-emerald-400 text-center font-medium">
+                  Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="text-xs text-rose-400 text-center font-medium">
+                  Erreur lors de l'envoi. Vous pouvez me contacter directement par email.
+                </p>
+              )}
+            </form>
           </div>
         </motion.div>
       </section>
@@ -555,6 +842,64 @@ export default function App() {
       <footer className="border-t border-slate-800/80 py-8 text-center text-sm text-slate-500">
         © {new Date().getFullYear()} Siham Goumbark — Développeuse Full-Stack Junior.
       </footer>
+
+      {/* LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeLightbox}
+            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl w-full flex flex-col items-center"
+            >
+              <div className="w-full flex justify-between items-center mb-3 text-slate-200">
+                <span className="font-semibold text-sm md:text-base">
+                  {lightbox.title} ({lightbox.index + 1} / {lightbox.images.length})
+                </span>
+                <button
+                  onClick={closeLightbox}
+                  className="p-2 rounded-full bg-slate-800 hover:bg-rose-600 text-white transition cursor-pointer"
+                  aria-label="Fermer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="relative w-full flex items-center justify-center">
+                <img
+                  src={lightbox.images[lightbox.index]}
+                  alt={`${lightbox.title} - Capture ${lightbox.index + 1}`}
+                  className="max-h-[80vh] w-auto rounded-xl border border-slate-700 shadow-2xl object-contain"
+                />
+
+                {lightbox.images.length > 1 && (
+                  <>
+                    <button
+                      onClick={prevLightbox}
+                      className="absolute left-2 md:-left-12 p-2.5 rounded-full bg-slate-900/90 hover:bg-indigo-600 text-white border border-slate-700 transition cursor-pointer"
+                      aria-label="Précédente"
+                    >
+                      <ChevronLeft className="w-6 h-6" />
+                    </button>
+                    <button
+                      onClick={nextLightbox}
+                      className="absolute right-2 md:-right-12 p-2.5 rounded-full bg-slate-900/90 hover:bg-indigo-600 text-white border border-slate-700 transition cursor-pointer"
+                      aria-label="Suivante"
+                    >
+                      <ChevronRight className="w-6 h-6" />
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
