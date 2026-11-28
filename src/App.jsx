@@ -10,9 +10,9 @@ import {
 // ==========================================
 // INFOS PERSONNELLES & EMAILJS :
 // ==========================================
-const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";     // Ex: "service_abc123"
-const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";   // Ex: "template_xyz789"
-const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";     // Ex: "user_123456789"
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";     
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";   
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";     
 const MY_EMAIL = "siham.goumbark@gmail.com";
 const MY_LINKEDIN = "https://www.linkedin.com/in/siham-goumbark";
 const hasPhoto = false; // Passez à true après avoir ajouté public/profile.jpg
@@ -236,13 +236,48 @@ export default function App() {
     },
     {
       id: 3,
+      title: "Système de Gestion Académique et Scolaire",
+      subtitle: "Application Web Full-Stack d'Administration Pédagogique & Suivi des Évaluations",
+      category: "PHP / LARAVEL",
+      images: [
+        "/projects/GestionScolaire/GestionScolaire1.png",
+        "/projects/GestionScolaire/GestionScolaire2.png",
+        "/projects/GestionScolaire/GestionScolaire3.png",
+        "/projects/GestionScolaire/GestionScolaire4.png",
+        "/projects/GestionScolaire/GestionScolaire5.png",
+        "/projects/GestionScolaire/GestionScolaire6.png",
+        "/projects/GestionScolaire/GestionScolaire7.png",
+        "/projects/GestionScolaire/GestionScolaire8.png",
+        "/projects/GestionScolaire/GestionScolaire9.png",
+        "/projects/GestionScolaire/GestionScolaire10.png",
+        "/projects/GestionScolaire/GestionScolaire11.png",
+        "/projects/GestionScolaire/GestionScolaire12.png",
+        "/projects/GestionScolaire/GestionScolaire13.png"
+      ],
+      description:
+        "Application web centralisée développée avec Laravel 8 et MySQL permettant d'automatiser la gestion administrative et pédagogique d'un établissement scolaire : suivi des étudiants, du personnel enseignant, des classes, des matières et des notes.",
+      highlights: [
+        "Architecture MVC rigoureuse sous Laravel 8 avec contrôleurs de ressources RESTful et chargement optimisé des relations (Eager Loading Eloquent).",
+        "Base de données relationnelle MySQL (5 entités) modélisée avec UML et Merise (MCD/MLD/MPD), intégrant l'unicité du CNE et l'intégrité référentielle.",
+        "Gestion complète des opérations CRUD avec téléchargement sécurisé des photos de profil (Storage Link) et validation stricte des formulaires.",
+        "Sécurisation native contre les injections SQL (PDO), les failles CSRF et XSS, associée à une interface ergonomique sous Blade et Bootstrap."
+      ],
+      stack: ["PHP", "Laravel 8", "Eloquent ORM", "Blade", "Bootstrap", "MySQL", "Merise / UML", "Git"],
+      github: "https://github.com/SihamGoumbark/gestion-scolaire-laravel",
+      reportUrl: "/rapports/Rapport_GestionScolaire.pdf",
+      reportLabel: "Dossier UML / Merise",
+      reportPitch: "Rapport d'ingénierie (38 p.) : Analyse fonctionnelle, modélisation UML & Merise (MCD/MLD/MPD), architecture MVC Laravel & sécurité des données.",
+      badge: "Laravel 8 & MySQL"
+    },
+    {
+      id: 4,
       title: "E-Shop — Plateforme E-Commerce",
       subtitle: "Application Web E-Commerce Complète avec Espace Client & Administration",
       category: "PYTHON / DJANGO",
       images: [
-        "/projects/EShop/EShop11.png",
-        "/projects/EShop/EShop12.png",
         "/projects/EShop/EShop13.png",
+        "/projects/EShop/EShop12.png",
+        "/projects/EShop/EShop11.png",
         "/projects/EShop/EShop14.png",
         "/projects/EShop/EShop15.png",
         "/projects/EShop/EShop16.png",
@@ -265,7 +300,7 @@ export default function App() {
       badge: "E-Commerce Full-Stack"
     },
     {
-      id: 4,
+      id: 5,
       title: "Prism Drift",
       subtitle: "Jeu d'Arcade Interactif 60 FPS & Audio Procédural",
       category: "JAVASCRIPT / HTML5 CANVAS",
@@ -300,7 +335,7 @@ export default function App() {
     {
       title: "Backend & APIs",
       icon: <Server className="w-5 h-5 text-indigo-400" />,
-      skills: ["Java 17 / Spring Boot 3", "Hibernate / JPA", "PHP / Laravel 13", "Python / Django", "REST APIs & JWT", "WebSockets (STOMP)"]
+      skills: ["Java 17 / Spring Boot 3", "Hibernate / JPA", "PHP / Laravel (8 & 13)", "Python / Django", "REST APIs & JWT", "WebSockets (STOMP)"]
     },
     {
       title: "Bases de Données & Conception",
@@ -639,24 +674,25 @@ export default function App() {
           ))}
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* SOFT SKILLS & LANGUES */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1 }}
             variants={fadeUp}
-            className="lg:col-span-2 p-6 md:p-8 rounded-2xl bg-slate-900/40 border border-slate-800"
+            className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20">
-                <Users className="w-5 h-5 text-indigo-400" />
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <Users className="w-5 h-5 text-purple-400" />
               </div>
-              <h3 className="text-xl font-bold text-white">Soft Skills & Qualités Humaines</h3>
+              <h3 className="text-lg font-bold text-white">Qualités Humaines & Leadership</h3>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-4">
               {softSkills.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-slate-950/80 border border-slate-800/80">
-                  <h4 className="font-semibold text-cyan-400 text-sm mb-1.5">{item.title}</h4>
+                <div key={idx} className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+                  <h4 className="text-sm font-semibold text-indigo-300 mb-1">{item.title}</h4>
                   <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -666,36 +702,34 @@ export default function App() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1 }}
             variants={fadeUp}
-            className="p-6 md:p-8 rounded-2xl bg-slate-900/40 border border-slate-800 flex flex-col justify-between"
+            className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800"
           >
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                  <Globe className="w-5 h-5 text-emerald-400" />
-                </div>
-                <h3 className="text-xl font-bold text-white">Langues</h3>
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <Globe className="w-5 h-5 text-cyan-400" />
               </div>
-              <div className="space-y-4">
-                {languages.map((lang, idx) => (
-                  <div key={idx}>
-                    <div className="flex justify-between text-sm mb-1">
-                      <span className="font-semibold text-slate-200">{lang.name}</span>
-                      <span className="text-xs text-slate-400">{lang.level}</span>
-                    </div>
-                    <div className="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800/80">
-                      <div className={`h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full ${lang.percent}`} />
-                    </div>
+              <h3 className="text-lg font-bold text-white">Langues</h3>
+            </div>
+            <div className="space-y-5">
+              {languages.map((lang, idx) => (
+                <div key={idx}>
+                  <div className="flex justify-between text-sm mb-1.5">
+                    <span className="font-semibold text-slate-200">{lang.name}</span>
+                    <span className="text-xs text-slate-400">{lang.level}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+                    <div className={`h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 ${lang.percent}`} />
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* EDUCATION & AVAILABILITY SECTION */}
+      {/* EDUCATION / PARCOURS SECTION */}
       <section id="parcours" className="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
         <motion.div
           initial="hidden"
@@ -703,144 +737,153 @@ export default function App() {
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
         >
-          <h2 className="text-3xl font-bold text-white mb-2">Parcours Académique</h2>
-          <p className="text-slate-400 mb-12">Un parcours alliant pratique Full-Stack (ISTA), ingénierie logicielle (ENSA) et Intelligence Artificielle (Master).</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Formation Académique</h2>
+          <p className="text-slate-400 mb-12">Un parcours progressif alliant pratique Full-Stack, génie logiciel et intelligence artificielle.</p>
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={staggerContainer}
-          className="space-y-6"
-        >
+        <div className="relative border-l border-slate-800 ml-3 space-y-8">
           {education.map((edu, idx) => (
             <motion.div
               key={idx}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
               variants={fadeUp}
-              whileHover={{ x: 6 }}
-              className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-indigo-500/40 transition"
+              className="relative pl-8"
             >
-              <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
-                {edu.period}
-              </span>
-              <h3 className="text-xl font-bold text-white mt-1">{edu.degree}</h3>
-              <p className="text-sm font-medium text-slate-300 mt-0.5">{edu.school}</p>
-              <p className="text-sm text-slate-400 mt-2">{edu.details}</p>
+              <span className="absolute -left-2 top-1.5 w-4 h-4 rounded-full bg-indigo-500 border-4 border-slate-950" />
+              <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+                <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-2">
+                  {edu.period}
+                </span>
+                <h3 className="text-xl font-bold text-white mb-1">{edu.degree}</h3>
+                <p className="text-sm font-medium text-cyan-400 mb-2">{edu.school}</p>
+                <p className="text-sm text-slate-400 leading-relaxed">{edu.details}</p>
+              </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
-      {/* CONTACT SECTION AVEC FORMULAIRE EMAILJS */}
+      {/* CONTACT SECTION */}
       <section id="contact" className="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeUp}
-          className="rounded-3xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-indigo-500/30 p-8 md:p-12"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Prête à rejoindre votre équipe
-              </h2>
-              <p className="text-slate-300 leading-relaxed mb-6">
-                Je recherche actuellement un <strong className="text-white">Stage Pré-embauche de 6 mois ou un premier emploi</strong> en développement Full-Stack (Java/Spring Boot, Laravel, Django, React). Disponible immédiatement à temps plein en journée.
-              </p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={fadeUp}
+          >
+            <h2 className="text-3xl font-bold text-white mb-4">Travaillons Ensemble</h2>
+            <p className="text-slate-400 leading-relaxed mb-8">
+              À la recherche d'un <strong className="text-slate-200">stage pré-embauche (6 mois)</strong> ou d'un <strong className="text-slate-200">premier emploi à temps plein</strong> en développement Full-Stack. N'hésitez pas à me contacter directement via ce formulaire ou sur LinkedIn.
+            </p>
 
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${MY_EMAIL}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
-                >
-                  <Mail className="w-4 h-4 text-indigo-400" /> {MY_EMAIL}
-                </a>
-                <a
-                  href={MY_LINKEDIN}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
-                >
-                  <Linkedin className="w-4 h-4 text-cyan-400" /> LinkedIn
-                </a>
-                <a
-                  href="https://github.com/SihamGoumbark"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition"
-                >
-                  <Github className="w-4 h-4" /> GitHub
-                </a>
-              </div>
+            <div className="space-y-4">
+              <a
+                href={`mailto:${MY_EMAIL}`}
+                className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/50 transition"
+              >
+                <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-400">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs text-slate-400">Email</p>
+                  <p className="text-sm font-semibold text-white">{MY_EMAIL}</p>
+                </div>
+              </a>
+
+              <a
+                href={MY_LINKEDIN}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/50 transition"
+              >
+                <div className="p-3 rounded-lg bg-cyan-500/10 text-cyan-400">
+                  <Linkedin className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs text-slate-400">LinkedIn</p>
+                  <p className="text-sm font-semibold text-white">Siham Goumbark</p>
+                </div>
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.form
+            ref={formRef}
+            onSubmit={sendEmail}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={fadeUp}
+            className="p-7 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-5"
+          >
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                Nom complet
+              </label>
+              <input
+                type="text"
+                name="user_name"
+                required
+                placeholder="Votre nom"
+                className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500 transition"
+              />
             </div>
 
-            <form ref={formRef} onSubmit={sendEmail} className="space-y-4 bg-slate-950/70 p-6 rounded-2xl border border-slate-800">
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                  Votre Nom / Entreprise
-                </label>
-                <input
-                  type="text"
-                  name="from_name"
-                  required
-                  placeholder="Ex: Ahmed Benali - TechCorp"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                  Votre Email
-                </label>
-                <input
-                  type="email"
-                  name="from_email"
-                  required
-                  placeholder="recruteur@entreprise.com"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  rows="4"
-                  required
-                  placeholder="Bonjour Siham, votre profil nous intéresse pour un stage pré-embauche..."
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 resize-none"
-                />
-              </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                Adresse Email
+              </label>
+              <input
+                type="email"
+                name="user_email"
+                required
+                placeholder="votre@email.com"
+                className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500 transition"
+              />
+            </div>
 
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold transition cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                {status === "sending" ? "Envoi en cours..." : "Envoyer le message"}
-              </button>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                Message
+              </label>
+              <textarea
+                name="message"
+                rows="4"
+                required
+                placeholder="Bonjour Siham, nous souhaitons échanger au sujet d'une opportunité..."
+                className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500 transition resize-none"
+              />
+            </div>
 
-              {status === "success" && (
-                <p className="text-xs text-emerald-400 text-center font-medium">
-                  Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="text-xs text-rose-400 text-center font-medium">
-                  Erreur lors de l'envoi. Vous pouvez me contacter directement par email.
-                </p>
-              )}
-            </form>
-          </div>
-        </motion.div>
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold transition cursor-pointer"
+            >
+              <Send className="w-4 h-4" />
+              {status === "sending" ? "Envoi en cours..." : "Envoyer le message"}
+            </button>
+
+            {status === "success" && (
+              <p className="text-sm text-emerald-400 text-center">
+                Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="text-sm text-rose-400 text-center">
+                Une erreur est survenue. Vous pouvez me contacter directement à {MY_EMAIL}.
+              </p>
+            )}
+          </motion.form>
+        </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-slate-800/80 py-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} Siham Goumbark — Développeuse Full-Stack Junior.
+      <footer className="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+        <p>© {new Date().getFullYear()} Siham Goumbark — Développeuse Full-Stack. Tous droits réservés.</p>
       </footer>
 
       {/* LIGHTBOX MODAL */}
@@ -855,43 +898,43 @@ export default function App() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full flex flex-col items-center"
+              className="relative max-w-5xl w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl"
             >
-              <div className="w-full flex justify-between items-center mb-3 text-slate-200">
-                <span className="font-semibold text-sm md:text-base">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+                <span className="text-sm font-semibold text-white">
                   {lightbox.title} ({lightbox.index + 1} / {lightbox.images.length})
                 </span>
                 <button
+                  type="button"
                   onClick={closeLightbox}
-                  className="p-2 rounded-full bg-slate-800 hover:bg-rose-600 text-white transition cursor-pointer"
-                  aria-label="Fermer"
+                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="relative w-full flex items-center justify-center">
+              <div className="relative bg-slate-950 flex items-center justify-center max-h-[78vh] overflow-hidden">
                 <img
                   src={lightbox.images[lightbox.index]}
-                  alt={`${lightbox.title} - Capture ${lightbox.index + 1}`}
-                  className="max-h-[80vh] w-auto rounded-xl border border-slate-700 shadow-2xl object-contain"
+                  alt={`${lightbox.title} - Vue agrandie`}
+                  className="max-h-[78vh] w-auto object-contain"
                 />
 
                 {lightbox.images.length > 1 && (
                   <>
                     <button
+                      type="button"
                       onClick={prevLightbox}
-                      className="absolute left-2 md:-left-12 p-2.5 rounded-full bg-slate-900/90 hover:bg-indigo-600 text-white border border-slate-700 transition cursor-pointer"
-                      aria-label="Précédente"
+                      className="absolute left-3 p-2.5 rounded-full bg-slate-900/80 hover:bg-indigo-600 text-white border border-slate-700 cursor-pointer"
                     >
-                      <ChevronLeft className="w-6 h-6" />
+                      <ChevronLeft className="w-5 h-5" />
                     </button>
                     <button
+                      type="button"
                       onClick={nextLightbox}
-                      className="absolute right-2 md:-right-12 p-2.5 rounded-full bg-slate-900/90 hover:bg-indigo-600 text-white border border-slate-700 transition cursor-pointer"
-                      aria-label="Suivante"
+                      className="absolute right-3 p-2.5 rounded-full bg-slate-900/80 hover:bg-indigo-600 text-white border border-slate-700 cursor-pointer"
                     >
-                      <ChevronRight className="w-6 h-6" />
+                      <ChevronRight className="w-5 h-5" />
                     </button>
                   </>
                 )}
